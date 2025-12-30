@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Visa Management System</h1>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../application-creation.html">Create New</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Applications per Applicant</h2>
+            <div class="form-group">
+                <label for="applicantIdSearch">Enter Applicant ID:</label>
+                <input type="number" id="applicantIdSearch" placeholder="e.g., 1">
+                <button onclick="loadApplications()" style="margin-top: 1rem;">Load Applications</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="applicationsTable">
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Visa Type</th>
+                        <th>Status</th>
+                        <th>Consultant</th>
+                        <th>Created Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="applicationsBody">
+                    <tr><td colspan="6" class="text-center">Enter Applicant ID to load applications</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function loadApplications() {
+            const applicantId = document.getElementById('applicantIdSearch').value;
+            const tbody = document.getElementById('applicationsBody');
+            
+            if (!applicantId) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Please enter an Applicant ID</td></tr>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/applications/applicant/${applicantId}`);
+                const applications = await response.json();
+                
+                if (applications.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center">No applications found</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = applications.map(app => `
+                    <tr>
+                        <td>${app.applicationId}</td>
+                        <td>${app.visaType}</td>
+                        <td><span class="status-badge warning">${app.status}</span></td>
+                        <td>${app.consultant ? app.consultant.firstName + ' ' + app.consultant.lastName : 'Unassigned'}</td>
+                        <td>${new Date(app.createdAt).toLocaleDateString()}</td>
+                        <td>
+                            <button onclick="viewDetails(${app.applicationId})">View Details</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center">Error loading data: ${error.message}</td></tr>`;
+            }
+        }
+
+        function viewDetails(id) {
+            window.location.href = `documents-list.html?applicationId=${id}`;
+        }
+    </script>
+</body>
+</html>

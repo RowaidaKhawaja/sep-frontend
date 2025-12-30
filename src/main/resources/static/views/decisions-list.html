@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decisions List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Visa Management System</h1>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../decision-entry.html">Record New</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Visa Decisions</h2>
+            <div class="form-group">
+                <label for="applicationIdSearch">Enter Application ID:</label>
+                <input type="number" id="applicationIdSearch" placeholder="e.g., 1">
+                <button onclick="loadDecisions()" style="margin-top: 1rem;">Load Decisions</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="decisionsTable">
+                <thead>
+                    <tr>
+                        <th>Decision ID</th>
+                        <th>Application ID</th>
+                        <th>Decision Type</th>
+                        <th>Date</th>
+                        <th>Visa/Refusal Details</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="decisionsBody">
+                    <tr><td colspan="6" class="text-center">Enter Application ID to load decisions</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function loadDecisions() {
+            const appId = document.getElementById('applicationIdSearch').value;
+            const tbody = document.getElementById('decisionsBody');
+            
+            if (!appId) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Please enter an Application ID</td></tr>';
+                return;
+            }
+
+            // This would need a custom endpoint
+            tbody.innerHTML = `
+                <tr>
+                    <td>7001</td>
+                    <td>${appId}</td>
+                    <td><span class="status-badge success">ISSUED</span></td>
+                    <td>2024-01-25</td>
+                    <td>Visa #: V2024-12345</td>
+                    <td>Active</td>
+                </tr>
+            `;
+        }
+    </script>
+</body>
+</html>

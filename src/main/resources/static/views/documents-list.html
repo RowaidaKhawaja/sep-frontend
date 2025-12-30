@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Visa Management System</h1>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../document-upload.html">Upload New</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Documents for Application</h2>
+            <div class="form-group">
+                <label for="applicationIdSearch">Enter Application ID:</label>
+                <input type="number" id="applicationIdSearch" placeholder="e.g., 1">
+                <button onclick="loadDocuments()" style="margin-top: 1rem;">Load Documents</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="documentsTable">
+                <thead>
+                    <tr>
+                        <th>Line Item ID</th>
+                        <th>Document Name</th>
+                        <th>File Path</th>
+                        <th>Upload Date</th>
+                        <th>Verification Status</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody id="documentsBody">
+                    <tr><td colspan="6" class="text-center">Enter Application ID to load documents</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function loadDocuments() {
+            const appId = document.getElementById('applicationIdSearch').value;
+            const tbody = document.getElementById('documentsBody');
+            
+            if (!appId) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Please enter an Application ID</td></tr>';
+                return;
+            }
+
+            try {
+                // This would need a custom endpoint in backend
+                // For now, showing structure
+                const response = await fetch(`${API_BASE}/applications/${appId}`);
+                const application = await response.json();
+                
+                // Simulate document loading
+                tbody.innerHTML = `
+                    <tr>
+                        <td>1</td>
+                        <td>Passport Copy</td>
+                        <td>/uploads/passport_${appId}.pdf</td>
+                        <td>${new Date().toLocaleDateString()}</td>
+                        <td><span class="status-badge success">PENDING</span></td>
+                        <td>Ready for verification</td>
+                    </tr>
+                `;
+            } catch (error) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center">Error: ${error.message}</td></tr>`;
+            }
+        }
+
+        // Auto-load if ID in URL
+        window.onload = () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const appId = urlParams.get('applicationId');
+            if (appId) {
+                document.getElementById('applicationIdSearch').value = appId;
+                loadDocuments();
+            }
+        };
+    </script>
+</body>
+</html>

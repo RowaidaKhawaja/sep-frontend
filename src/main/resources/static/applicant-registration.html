@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Applicant</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Visa Management System</h1>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="application-creation.html">Create Application</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Applicant Registration</h2>
+            <form id="applicantForm">
+                <div class="form-group">
+                    <label for="firstName">First Name *</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Last Name *</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dateOfBirth">Date of Birth *</label>
+                    <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="passportNumber">Passport Number *</label>
+                    <input type="text" id="passportNumber" name="passportNumber" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="passportExpiryDate">Passport Expiry Date *</label>
+                    <input type="date" id="passportExpiryDate" name="passportExpiryDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="nationality">Nationality</label>
+                    <input type="text" id="nationality" name="nationality">
+                </div>
+                
+                <button type="submit">Register Applicant</button>
+            </form>
+            <div id="message" class="alert hidden"></div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Application</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Visa Management System</h1>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="applicant-registration.html">Register Applicant</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Create Visa Application</h2>
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="applicantId">Applicant ID *</label>
+                    <input type="number" id="applicantId" name="applicantId" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="consultantId">Consultant ID (optional)</label>
+                    <input type="number" id="consultantId" name="consultantId">
+                </div>
+                
+                <div class="form-group">
+                    <label for="visaType">Visa Type *</label>
+                    <select id="visaType" name="visaType" required>
+                        <option value="">Select Visa Type</option>
+                        <option value="TOURIST">Tourist</option>
+                        <option value="BUSINESS">Business</option>
+                        <option value="STUDENT">Student</option>
+                        <option value="WORK">Work</option>
+                        <option value="FAMILY">Family Reunion</option>
+                    </select>
+                </div>
+                
+                <button type="submit">Create Application</button>
+            </form>
+            <div id="message" class="alert hidden"></div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

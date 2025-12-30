@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Decision</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Visa Management System</h1>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="views/decisions-list.html">View Decisions</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Record Visa Decision</h2>
+            <form id="decisionForm">
+                <div class="form-group">
+                    <label for="applicationId">Application ID *</label>
+                    <input type="number" id="applicationId" name="applicationId" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="decisionType">Decision Type *</label>
+                    <select id="decisionType" name="decisionType" required>
+                        <option value="">Select Decision</option>
+                        <option value="ISSUED">Visa Issued</option>
+                        <option value="REFUSED">Visa Refused</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="visaNumberGroup" style="display:none;">
+                    <label for="visaNumber">Visa Number *</label>
+                    <input type="text" id="visaNumber" name="visaNumber">
+                </div>
+                
+                <div class="form-group" id="refusalReasonGroup" style="display:none;">
+                    <label for="refusalReason">Refusal Reason *</label>
+                    <textarea id="refusalReason" name="refusalReason" rows="4"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="decisionNotes">Decision Notes</label>
+                    <textarea id="decisionNotes" name="decisionNotes" rows="3"></textarea>
+                </div>
+                
+                <button type="submit">Record Decision</button>
+            </form>
+            <div id="message" class="alert hidden"></div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

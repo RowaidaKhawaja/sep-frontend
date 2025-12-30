@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Documents</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Visa Management System</h1>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="views/documents-list.html">View Documents</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Upload Document</h2>
+            <form id="documentForm">
+                <div class="form-group">
+                    <label for="applicationId">Application ID *</label>
+                    <input type="number" id="applicationId" name="applicationId" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="documentId">Document Type ID *</label>
+                    <input type="number" id="documentId" name="documentId" required placeholder="e.g., 1 for Passport">
+                </div>
+                
+                <div class="form-group">
+                    <label for="filePath">File Path (simulated) *</label>
+                    <input type="text" id="filePath" name="filePath" required placeholder="/uploads/document.pdf">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+                </div>
+                
+                <button type="submit">Upload Document</button>
+            </form>
+            <div id="message" class="alert hidden"></div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

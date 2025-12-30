@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Visa Management System</h1>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../payment-entry.html">Record New</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Payments and Installments</h2>
+            <div class="form-group">
+                <label for="applicationIdSearch">Enter Application ID:</label>
+                <input type="number" id="applicationIdSearch" placeholder="e.g., 1">
+                <button onclick="loadPayments()" style="margin-top: 1rem;">Load Payments</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="paymentsTable">
+                <thead>
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Amount</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Due Date</th>
+                        <th>Installments</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentsBody">
+                    <tr><td colspan="6" class="text-center">Enter Application ID to load payments</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function loadPayments() {
+            const appId = document.getElementById('applicationIdSearch').value;
+            const tbody = document.getElementById('paymentsBody');
+            
+            if (!appId) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Please enter an Application ID</td></tr>';
+                return;
+            }
+
+            // This would need a custom endpoint
+            // For demo, showing structure
+            tbody.innerHTML = `
+                <tr>
+                    <td>1001</td>
+                    <td>$150.00</td>
+                    <td>VISA_FEE</td>
+                    <td><span class="status-badge success">COMPLETED</span></td>
+                    <td>2024-01-15</td>
+                    <td>1 of 1 paid</td>
+                </tr>
+            `;
+        }
+    </script>
+</body>
+</html>

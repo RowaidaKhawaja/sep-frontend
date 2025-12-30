@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Visa Management System</h1>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../appointment-booking.html">Book New</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Appointments</h2>
+            <div class="form-group">
+                <label for="applicationIdSearch">Enter Application ID:</label>
+                <input type="number" id="applicationIdSearch" placeholder="e.g., 1">
+                <button onclick="loadAppointments()" style="margin-top: 1rem;">Load Appointments</button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="appointmentsTable">
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentsBody">
+                    <tr><td colspan="6" class="text-center">Enter Application ID to load appointments</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function loadAppointments() {
+            const appId = document.getElementById('applicationIdSearch').value;
+            const tbody = document.getElementById('appointmentsBody');
+            
+            if (!appId) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Please enter an Application ID</td></tr>';
+                return;
+            }
+
+            // This would need a custom endpoint
+            tbody.innerHTML = `
+                <tr>
+                    <td>501</td>
+                    <td>2024-01-20</td>
+                    <td>10:30</td>
+                    <td>INTERVIEW</td>
+                    <td>US Embassy London</td>
+                    <td><span class="status-badge warning">SCHEDULED</span></td>
+                </tr>
+            `;
+        }
+    </script>
+</body>
+</html>
